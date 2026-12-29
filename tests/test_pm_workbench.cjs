@@ -55,3 +55,53 @@ test('new opportunity is editable and cannot approve without evidence',()=>{
   assert.throws(()=>m.approve(s,o.id),/Missing/);
   assert.throws(()=>m.addOpportunity(s,{title:'',problem:'abc'}),/required/);
 });
+
+test('CSV bulk import is atomic, handles quoted multiline cells and skips duplicates',()=>{
+  const s=m.seed(), csv='kind,source,direction,text\r\nInterview,"Demo, user",challenge,"Line one\nLine two"\r\nMetric,Demo report,neutral,Count 5';
+  let r=m.importEvidence(s,'OP-01',csv);
+  assert.equal(r.added,2);assert.equal(r.skipped,0);
+  assert.equal(r.state.evidence.at(-2).text,'Line one\nLine two');
+  let again=m.importEvidence(r.state,'OP-01',csv);
+  assert.equal(again.added,0);assert.equal(again.skipped,2);assert.deepEqual(again.state,r.state);
+  assert.throws(()=>m.importEvidence(s,'OP-01','kind,source,direction,text\nInterview,OK,support,fine\nBad,No,neutral,bad'),/Row 3/);
+  assert.equal(s.evidence.length,6);
+});
+test('review history retains snapshots and outcomes; queue sees old outcome after re-review',()=>{
+  let s=m.seed(),o=s.opportunities[0],id=o.id;
+  Object.assign(o,{decision:'Test',alternative:'Wait',rationale:'Compare',metric:'Conversion',target:'+5 pp',owner:'PM',reviewDate:'2027-01-01'});
+  s=m.approve(s,id); s=m.recordOutcome(s,id,{actual:'42%',learning:'More data needed'});
+  s=m.edit(s,id,{target:'+6 pp'});s=m.approve(s,id);
+  o=s.opportunities[0];assert.equal(o.history.length,2);assert.equal(o.history[0].outcome.actual,'42%');assert.equal(o.approval.version,2);assert.equal(m.currentOutcome(o),null);
+  assert.match(m.dailyBrief(s,'2027-01-02'),/Review due/);
+});
+test('workflow packet templates distinguish research, experiment, tickets, and launch',()=>{
+  const s=m.seed(),id='OP-01';
+  assert.match(m.artifact(s,id,'research'),/Research synthesis/);
+  assert.match(m.artifact(s,id,'experiment'),/Control/);
+  assert.match(m.artifact(s,id,'ticket'),/Acceptance criteria/);
+  assert.match(m.artifact(s,id,'launch'),/Rollback/);
+  assert.match(m.dailyBrief(s,'2027-01-02'),/OP-01/);
+  const ctx=m.aiContext(s,id,'research');
+  assert.equal(ctx.evidence.length,3);assert.equal(ctx.task,'research');assert.equal(ctx.opportunity.id,id);
+});
+test('Jira CSV normalizes issue context without inferring sentiment',()=>{
+  const s=m.seed(),csv='Issue key,Summary,Description,Status\nDEMO-22,Invite flow,"Some users skip this step",Open';
+  const result=m.importJiraCsv(s,'OP-01',csv);
+  assert.equal(result.added,1);assert.equal(result.state.evidence.at(-1).direction,'neutral');
+  assert.match(result.state.evidence.at(-1).source,/DEMO-22/);
+  assert.equal(m.importJiraCsv(result.state,'OP-01',csv).skipped,1);
+});
+test('handoff tasks require reviewed version, retain lineage and flag stale decisions',()=>{
+  let s=m.seed(),id='OP-01',o=s.opportunities[0];
+  const input={title:'Prototype checklist',owner:'Engineering',due:'2027-01-05'};
+  assert.throws(()=>m.addTask(s,id,input),/approval/);
+  Object.assign(o,{decision:'Test',alternative:'Wait',rationale:'Compare',metric:'Completion',target:'+5 pp',owner:'PM',reviewDate:'2027-01-10'});
+  s=m.approve(s,id);s=m.addTask(s,id,input);
+  assert.equal(s.tasks[0].version,1);
+  s=m.updateTask(s,s.tasks[0].id,{status:'Done'});
+  assert.equal(s.tasks[0].status,'Done');
+  s=m.edit(s,id,{target:'+6 pp'});
+  assert.equal(m.taskStatus(s,s.tasks[0]),'Needs re-review');
+  assert.match(m.dailyBrief(s,'2027-01-06'),/Prototype checklist/);
+  assert.throws(()=>m.updateTask(s,s.tasks[0].id,{status:'In progress'}),/re-review/);
+});

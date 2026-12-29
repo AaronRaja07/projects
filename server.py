@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 SERVICES = {}
-for slug, prefix in [('mission-control', 'mission'), ('signal-lab', 'signal'), ('pipeline-rescue', 'pipeline')]:
+for slug, prefix in [('mission-control', 'mission'), ('signal-lab', 'signal'), ('pipeline-rescue', 'pipeline'), ('pm-workbench', 'relay')]:
     path = ROOT / slug / 'service.py'
     if path.exists():
         spec = importlib.util.spec_from_file_location(prefix, path)
@@ -70,6 +70,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         origin = self.headers.get('Origin')
         host = self.headers.get('Host', '')
+        if urlsplit(self.path).path == '/api/relay/draft' and origin not in ('http://' + host, 'https://' + host):
+            return self.send_json(403, {'error': 'AI drafting requires a same-origin browser request'})
         if origin and origin not in ('http://' + host, 'https://' + host):
             return self.send_json(403, {'error': 'Cross-origin mutation rejected'})
         if self.headers.get('Content-Type', '').split(';')[0] != 'application/json':

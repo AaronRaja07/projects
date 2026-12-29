@@ -124,6 +124,10 @@ class LocalHTTPTests(unittest.TestCase):
         status, _, _ = self.post_json("/api/test/echo", {}, Origin="https://unrelated.example")
         self.assertEqual(403, status)
 
+    def test_ai_draft_requires_same_origin_even_if_header_missing(self):
+        self.assertEqual(403, self.post_json("/api/relay/draft", {"consent": True})[0])
+        self.assertEqual(403, self.post_json("/api/relay/draft", {"consent": True}, Origin="https://unrelated.example")[0])
+
     def test_nonlocal_host_is_rejected_before_serving(self):
         self.assertEqual(403, self.request("GET", "/", headers={"Host": "unrelated.example"})[0])
         self.assertEqual(403, self.post_json("/api/test/echo", {}, Host="unrelated.example", Origin="http://unrelated.example")[0])
