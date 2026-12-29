@@ -32,6 +32,8 @@ Open **http://127.0.0.1:8000**. Use `python3 server.py --port 8001` if needed. S
 
 ## Additional projects
 
+- [Relay Desk — Product Workbench](pm-workbench/) connects research evidence to reviewed product decisions, handoff packets, and outcomes. [Research and MVP plan](pm-workbench/PRODUCT-BRIEF.md) · [Run guide](pm-workbench/README.md). The standalone local demo uses editable synthetic data and deterministic templates, not a live AI integration.
+
 - [Rating Tracker](rating-tracker/) records personal ratings and notes locally in the browser.
 - [Argus](https://github.com/AaronRaja07/argus) detects service anomalies relative to traffic load and includes a fault-injection benchmark.
 

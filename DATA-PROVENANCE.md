@@ -7,6 +7,7 @@ All application code in the three featured projects was authored for this reposi
 - Mission Control generates fictional teams, contributor labels, outcomes, stories, sprints, dates, and review sessions from a fixed random seed. Its illustrated burndown is a generated trajectory, not a historical time series.
 - Launch Decision Lab generates individual experiment assignments and outcomes from configurable probabilities. Its findings, effect estimates, and calibration results describe generated populations.
 - Relay Operations generates fictional logistics entities and event feeds, including intentional data defects. Risk scores, intervention costs, and benefits are modeled assumptions.
+- Relay Desk uses invented B2B opportunities, interview snippets, metrics, and stakeholder observations. Its prioritization inputs are illustrative and editable; no user research, live LLM inference or measured business value is represented.
 
 No pseudonymized employer dataset is used. No real private records were renamed or masked to produce fixtures. There are no external production connectors or hidden credentials.
 
