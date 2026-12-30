@@ -1,6 +1,6 @@
 # Recruiter walkthrough
 
-Open the [public portfolio](https://aaron-raja-product-lab.cheekyllama6.chatgpt.site), or launch locally with `python3 server.py`. All scenarios use fictional records and deterministic generation. The hosted versions compute in-browser; Python/SQLite reference implementations and parity tests are available in the source.
+Open the [public portfolio](https://aaronraja07.github.io/projects/), or launch locally with `python3 server.py`. All scenarios use fictional records and deterministic generation. The hosted versions compute in-browser; Python/SQLite reference implementations and parity tests are available in the source.
 
 ## A short first pass
 

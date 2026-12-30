@@ -2,11 +2,13 @@
 
 Three independently authored, runnable portfolio prototypes connecting product judgment, software, and data operations. Every record is synthetic; every result describes a simulation. No production adoption, customer interviews, or business impact is claimed.
 
-**Public portfolio:** [Open all three projects](https://aaron-raja-product-lab.cheekyllama6.chatgpt.site)
+**Public portfolio:** [Open the public portfolio](https://aaronraja07.github.io/projects/)
 
-- [Mission Control](https://aaron-raja-mission-control.cheekyllama6.chatgpt.site)
-- [Launch Decision Lab](https://aaron-raja-product-lab.cheekyllama6.chatgpt.site/signal-lab/)
-- [Relay Operations](https://aaron-raja-product-lab.cheekyllama6.chatgpt.site/pipeline-rescue/)
+- [Mission Control](https://aaronraja07.github.io/projects/mission-control/)
+- [Launch Decision Lab](https://aaronraja07.github.io/projects/signal-lab/)
+- [Relay Operations](https://aaronraja07.github.io/projects/pipeline-rescue/)
+- [Relay Desk](https://aaronraja07.github.io/projects/pm-workbench/)
+- [Rating Tracker](https://aaronraja07.github.io/projects/rating-tracker/)
 
 No sign-in is required. Hosted demos use generated data and browser-local computation; Relay and Mission Control edits stay in each visitor’s browser.
 
