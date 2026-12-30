@@ -2,7 +2,7 @@
 
 Mission Control is my personal portfolio implementation of a sprint review dashboard. It uses fictional work items, teams, and sprint history to show how a delivery lead can turn a status review into a decision about scope, capacity, or blockers.
 
-[Open the live dashboard](https://aaron-raja-mission-control.cheekyllama6.chatgpt.site) · [Read the implementation guide](README.md)
+[Open the live dashboard](https://aaronraja07.github.io/projects/mission-control/) · [Read the implementation guide](README.md)
 
 ## The problem
 
