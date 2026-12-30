@@ -62,3 +62,18 @@ The UI shows the exact selected opportunity and evidence JSON; check consent for
 - Manual Chromium run: bulk preview/import, exact duplicate skip, review v1, create task, add evidence, task and decision held, review v2, explicit task rebind, retained version snapshots. No external provider or Jira requests.
 - Run all repository tests: `python3 -m unittest discover -s tests -v` and `node --test tests/*.cjs`.
 - Known limits: one browser origin and single-user state, no automated live Slack/Jira/Docs OAuth, no server persistence, no production access controls, no background notifications. Build those only after validating recurring workflow demand.
+
+## V3 — demo-ready MVP
+
+The first visit now starts with an illustrative, fully populated product portfolio. A returning browser retains its prior workspace. Use **Load presentation demo** to reset to the complete fictional scenario; export a backup first if keeping prior work.
+
+- **Portfolio overview:** status lanes derive from actual approvals, delivery tasks and outcomes; filter and search without opening every opportunity.
+- **Action inbox:** stale decisions, overdue reviews, blocked or overdue work and tasks tied to an old approval are highlighted. Open an item directly in the relevant section.
+- **Evidence correction:** retain the original source ID, correct source/text/direction, and re-review the affected decision. Prior reviewed snapshots remain intact.
+- **Handoff preview:** read the generated packet in the interface, switch to raw Markdown, or download the source document. Templates remain deterministic; AI is optional.
+- **Stakeholder update:** download an across-portfolio digest containing decision status, owners, review dates, blockers, task progress and measured outcomes.
+- **Workspace portability:** export a JSON backup, validate and restore with explicit confirmation, or start a clean workspace. The file contains private local notes; do not share it casually. Invalid restores do not replace the current state.
+
+[Three-minute recruiter/demo script](PRESENTATION.md) · [MVP acceptance criteria](V3-SPEC.md).
+
+**Verified:** 70 Python tests, 62 JavaScript tests (including the new portfolio, backup, approval, evidence correction and presentation fixture tests). Chromium manual verification of portfolio search, inbox navigation, review v2, explicit task rebind, evidence correction invalidation, packet preview, and 390px phone / 1200px desktop widths. No live AI request or third-party ticket update was made. This is a single-user, local-first MVP, not a production collaboration service.

@@ -32,7 +32,7 @@ Open **http://127.0.0.1:8000**. Use `python3 server.py --port 8001` if needed. S
 
 ## Additional projects
 
-- [Relay Desk — Product Workbench](pm-workbench/) connects research evidence to reviewed product decisions, handoff packets, and outcomes. [Research and MVP plan](pm-workbench/PRODUCT-BRIEF.md) · [Run guide](pm-workbench/README.md). The standalone demo has editable synthetic data, CSV imports, review history, task gates and deterministic templates; an optional local-only AI drafting adapter is disabled by default.
+- [Relay Desk — Product Workbench](pm-workbench/) connects research evidence to reviewed product decisions, handoff packets, and outcomes. [Research and MVP plan](pm-workbench/PRODUCT-BRIEF.md) · [Run guide](pm-workbench/README.md). The demo-ready MVP includes a live portfolio board, action inbox, evidence correction, CSV imports, review history, task gates, handoff previews, outcome review and portable JSON backups. [Three-minute demo](pm-workbench/PRESENTATION.md). An optional local-only AI drafting adapter is disabled by default.
 
 - [Rating Tracker](rating-tracker/) records personal ratings and notes locally in the browser.
 - [Argus](https://github.com/AaronRaja07/argus) detects service anomalies relative to traffic load and includes a fault-injection benchmark.
@@ -59,7 +59,7 @@ python3 -m unittest discover -s tests -v
 node --test tests/*.cjs  # optional Node.js 18+ for all hosted-adapter/export checks
 ```
 
-Verified in this build: 65 Python tests and 45 JavaScript tests pass. Browser/Python metrics and dependency results match across 840 filter combinations. The tests exercise aggregation semantics, forecast behavior, experiment policies, roadmap constraints, pipeline replay, intervention budgets, and accessible exports. Signal inference matches the Python reference on 9,700 identical users; Relay matches full Python outputs across fault, repair, replay, and budget scenarios. See each guide for algorithm details and limitations.
+Verified in this build: 70 Python tests and 62 JavaScript tests pass. Browser/Python metrics and dependency results match across 840 filter combinations. The tests exercise aggregation semantics, forecast behavior, experiment policies, roadmap constraints, pipeline replay, intervention budgets, and accessible exports. Signal inference matches the Python reference on 9,700 identical users; Relay matches full Python outputs across fault, repair, replay, and budget scenarios. See each guide for algorithm details and limitations.
 
 ## Architecture
 

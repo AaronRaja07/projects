@@ -105,3 +105,72 @@ test('handoff tasks require reviewed version, retain lineage and flag stale deci
   assert.match(m.dailyBrief(s,'2027-01-06'),/Prototype checklist/);
   assert.throws(()=>m.updateTask(s,s.tasks[0].id,{status:'In progress'}),/re-review/);
 });
+
+test('portfolio classifies stale, due, delivery and completed work using saved state',()=>{
+  let s=m.seed(),id='OP-01';
+  assert.equal(m.portfolio(s,'2027-01-01').find(x=>x.id===id).lane,'Discovery');
+  s=m.edit(s,id,{decision:'Test',alternative:'Wait',rationale:'Compare',metric:'Completion',target:'+5 pp',owner:'PM',reviewDate:'2027-01-10'});
+  s=m.approve(s,id);
+  assert.equal(m.portfolio(s,'2027-01-01')[0].lane,'Ready to deliver');
+  s=m.addTask(s,id,{title:'Prototype',owner:'Engineering',due:'2027-01-05'});
+  assert.equal(m.portfolio(s,'2027-01-01')[0].lane,'In delivery');
+  s=m.updateTask(s,'T-001',{status:'Blocked'});
+  assert.equal(m.portfolio(s,'2027-01-01')[0].lane,'Needs attention');
+  assert.ok(m.actionInbox(s,'2027-01-01').some(a=>a.kind==='Blocked task'&&a.id===id));
+  s=m.updateTask(s,'T-001',{status:'Done'});
+  s=m.recordOutcome(s,id,{actual:'42%',learning:'More data'});
+  assert.equal(m.portfolio(s,'2027-01-01')[0].lane,'Learning recorded');
+  s=m.edit(s,id,{target:'+6 pp'});
+  assert.equal(m.portfolio(s,'2027-01-01')[0].lane,'Needs attention');
+  assert.ok(m.actionInbox(s,'2027-01-15').some(a=>a.kind==='Stale decision'));
+  assert.match(m.weeklyUpdate(s,'2027-01-15'),/Needs re-review/);
+});
+test('inbox reports overdue incomplete tasks and outcome reviews, not completed tasks',()=>{
+  let s=m.seed(),id='OP-01';
+  s=m.edit(s,id,{decision:'Test',alternative:'Wait',rationale:'Compare',metric:'Completion',target:'+5 pp',owner:'PM',reviewDate:'2027-01-05'});
+  s=m.approve(s,id);
+  s=m.addTask(s,id,{title:'Prototype',owner:'Eng',due:'2027-01-06'});
+  assert.ok(m.actionInbox(s,'2027-01-07').some(a=>a.kind==='Overdue task'));
+  assert.ok(m.actionInbox(s,'2027-01-07').some(a=>a.kind==='Outcome review due'));
+  s=m.updateTask(s,'T-001',{status:'Done'});
+  assert.ok(!m.actionInbox(s,'2027-01-07').some(a=>a.kind==='Overdue task'));
+});
+test('evidence correction preserves ID and old reviewed contents',()=>{
+  let s=m.seed(),id='OP-01';
+  s=m.edit(s,id,{decision:'Test',alternative:'Wait',rationale:'Compare',metric:'Completion',target:'+5 pp',owner:'PM',reviewDate:'2027-01-10'});
+  s=m.approve(s,id);
+  const old=s.opportunities[0].approval.snapshot;
+  const updated=m.editEvidence(s,'E-001',{direction:'neutral',text:'Corrected transcript'});
+  assert.equal(updated.evidence[0].id,'E-001');
+  assert.equal(updated.evidence[0].text,'Corrected transcript');
+  assert.equal(m.status(updated,updated.opportunities[0]),'Needs re-review');
+  assert.equal(updated.opportunities[0].history[0].snapshot,old);
+  assert.throws(()=>m.editEvidence(s,'E-001',{direction:'invalid'}),/direction/);
+});
+test('portable backup validates records and rejects malformed or mismatched IDs',()=>{
+  const s=m.seed(), raw=m.backup(s);
+  assert.deepEqual(m.readBackup(raw),s);
+  assert.throws(()=>m.readBackup('{}'),/backup/i);
+  let b=JSON.parse(raw);b.state.nextEvidence=2;
+  assert.throws(()=>m.readBackup(JSON.stringify(b)),/backup/i);
+  b=JSON.parse(raw);b.state.evidence[0].opportunityId='OP-99';
+  assert.throws(()=>m.readBackup(JSON.stringify(b)),/backup/i);
+  b=JSON.parse(raw);b.state.opportunities[0].approval={version:1,snapshot:'bad'};
+  assert.throws(()=>m.readBackup(JSON.stringify(b)),/backup/i);
+  assert.deepEqual(m.readBackup(m.backup(m.blank())),m.blank());
+  assert.equal(m.blank().evidence.length,0);
+});
+test('guided demo contains stale decision, delivery and learning with synthetic records',()=>{
+  const s=m.demoScenario('2027-01-10');
+  const lanes=m.portfolio(s,'2027-01-10').map(r=>r.lane);
+  assert.ok(lanes.includes('Needs attention'));assert.ok(lanes.includes('In delivery'));assert.ok(lanes.includes('Learning recorded'));
+  assert.deepEqual(m.readBackup(m.backup(s)),s);
+});
+test('opportunity title can be corrected and changes trigger review',()=>{
+  let s=m.demoScenario('2027-01-10');
+  s=m.edit(s,'OP-02',{title:'Clarify billing access'});
+  const o=s.opportunities.find(o=>o.id==='OP-02');
+  assert.equal(o.title,'Clarify billing access');
+  assert.equal(m.status(s,o),'Needs re-review');
+  assert.throws(()=>m.edit(s,'OP-02',{title:' '}),/Title/);
+});

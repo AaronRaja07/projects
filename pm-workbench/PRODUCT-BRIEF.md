@@ -60,3 +60,8 @@ Pricing hypothesis: free individual trial, paid team plan if lightweight integra
 The initial workflow now includes normalized evidence imports plus Jira CSV mapping, duplicate detection, an attention-ranked daily brief, eight artifact formats, scoped handoff tasks, a retained decision history and outcome versions. Tasks remain bound to the reviewed decision version and visibly require review after evidence changes. An optional local OpenAI Responses API drafting adapter was implemented with explicit per-request review/consent, strict structured output, bounded payloads, refusal handling and citation ID validation. Tests use synthetic examples and mock transport only. No live provider credential, cost, external data transmission, or real workspace authorization has been exercised.
 
 The next genuinely valuable validation is observing PMs reconstruct an actual decision using their approved, non-confidential test material; measure time to reviewable draft and citation correctness. Live connectors and team tenancy still require authorized accounts and proper security controls.
+
+
+## V3 demo-ready MVP status
+
+Shipped locally: portfolio board and attention inbox, guided synthetic presentation scenario, stakeholder update export, evidence correction with re-review, readable packet previews and validated backup/restore. See [MVP acceptance criteria](V3-SPEC.md) and [presentation script](PRESENTATION.md). These are implemented product capabilities, not evidence of external customer demand or measured impact. The next milestone is observed PM workflow validation before investing in live connectors and production collaboration.

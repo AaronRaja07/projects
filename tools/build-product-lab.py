@@ -43,7 +43,7 @@ rating.mkdir(exist_ok=True)
 for name in ('index.html', 'tracker.css', 'tracker.js'):
     shutil.copy2(ROOT / 'rating-tracker' / name, rating / name)
 workbench=dist/'pm-workbench';workbench.mkdir(exist_ok=True)
-for name in ('index.html','desk.css','model.js','app.js','README.md','PRODUCT-BRIEF.md'):
+for name in ('index.html','desk.css','model.js','app.js','README.md','PRODUCT-BRIEF.md','PRESENTATION.md','V3-SPEC.md'):
     shutil.copy2(ROOT/'pm-workbench'/name,workbench/name)
 config=json.loads(manifest.read_text());config['static']={'directory':'dist'};manifest.write_text(json.dumps(config,indent=2)+'\n')
 (site/'README.md').write_text('# Aaron Raja · Product & Engineering Lab\n\nIndependent synthetic-data portfolio. Hosted experiments execute in-browser; Relay persists locally in each visitor’s browser. The local source implementation retains Python/SQLite for reproducible engineering review.\n\nSource: https://github.com/AaronRaja07/projects\n\nNo private data, original employer source, credentials, live connections, or generated local runtime state are included. Build with tools/build-product-lab.py from the public repository.\n')
